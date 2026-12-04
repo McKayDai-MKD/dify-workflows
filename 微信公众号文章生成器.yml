@@ -1,0 +1,1264 @@
+app:
+  description: ''
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  mode: workflow
+  name: 微信公众号文章生成器
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/siliconflow:0.0.20@a0297ff9ba92d57b12efa51dad87bbf68f6556979d2f32ed15fc833a3a1f4f39
+- current_identifier: null
+  type: package
+  value:
+    plugin_unique_identifier: mckay/hshine-tech:0.0.1@2237505467916c6fd378b7e22bf7fe0ed5aef241fefbb1e2b25d1e8bd8c7d92b
+kind: app
+version: 0.3.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        image_file_size_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInLoop: false
+        sourceType: start
+        targetType: tool
+      id: 1756825216122-source-1757561466929-target
+      source: '1756825216122'
+      sourceHandle: source
+      target: '1757561466929'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: tool
+        targetType: llm
+      id: 1757561466929-source-1756825220788-target
+      source: '1757561466929'
+      sourceHandle: source
+      target: '1756825220788'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: llm
+        targetType: tool
+      id: 1756825220788-source-1757561508089-target
+      source: '1756825220788'
+      sourceHandle: source
+      target: '1757561508089'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: tool
+        targetType: end
+      id: 1757561508089-source-1756825739115-target
+      source: '1757561508089'
+      sourceHandle: source
+      target: '1756825739115'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: tool
+        targetType: llm
+      id: 1757561508089-source-1756825401034-target
+      source: '1757561508089'
+      sourceHandle: source
+      target: '1756825401034'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: llm
+        targetType: tool
+      id: 1756825401034-source-1757561604773-target
+      source: '1756825401034'
+      sourceHandle: source
+      target: '1757561604773'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: tool
+        targetType: end
+      id: 1757561604773-source-1756825747907-target
+      source: '1757561604773'
+      sourceHandle: source
+      target: '1756825747907'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: tool
+        targetType: llm
+      id: 1757561604773-source-17568254834910-target
+      source: '1757561604773'
+      sourceHandle: source
+      target: '17568254834910'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: llm
+        targetType: tool
+      id: 17568254834910-source-1757561689711-target
+      source: '17568254834910'
+      sourceHandle: source
+      target: '1757561689711'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: tool
+        targetType: end
+      id: 1757561689711-source-1756825758602-target
+      source: '1757561689711'
+      sourceHandle: source
+      target: '1756825758602'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: tool
+        targetType: llm
+      id: 1757561689711-source-1756825665373-target
+      source: '1757561689711'
+      sourceHandle: source
+      target: '1756825665373'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: llm
+        targetType: tool
+      id: 1756825665373-source-1757561774250-target
+      source: '1756825665373'
+      sourceHandle: source
+      target: '1757561774250'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: tool
+        targetType: llm
+      id: 1757561774250-source-1756875543650-target
+      source: '1757561774250'
+      sourceHandle: source
+      target: '1756875543650'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: llm
+        targetType: tool
+      id: 1756875543650-source-1757561827520-target
+      source: '1756875543650'
+      sourceHandle: source
+      target: '1757561827520'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: tool
+        targetType: code
+      id: 1757561827520-source-1757166339156-target
+      source: '1757561827520'
+      sourceHandle: source
+      target: '1757166339156'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: code
+        targetType: tool
+      id: 1757166339156-source-1757561916273-target
+      source: '1757166339156'
+      sourceHandle: source
+      target: '1757561916273'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        desc: ''
+        selected: true
+        title: 开始
+        type: start
+        variables:
+        - label: 智能体名称
+          max_length: 256
+          options: []
+          required: true
+          type: text-input
+          variable: agentName
+        - label: strapiToken
+          max_length: 300
+          options: []
+          required: true
+          type: paragraph
+          variable: strapiToken
+        - label: strapiUrl
+          max_length: 300
+          options: []
+          required: true
+          type: paragraph
+          variable: strapiUrl
+        - label: 额外提示
+          max_length: 256
+          options: []
+          required: false
+          type: text-input
+          variable: extraTip
+      height: 167
+      id: '1756825216122'
+      position:
+        x: 87.99999789670181
+        y: -103.705509839558
+      positionAbsolute:
+        x: 87.99999789670181
+        y: -103.705509839558
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        model:
+          completion_params: {}
+          mode: chat
+          name: Qwen/Qwen3-235B-A22B
+          provider: langgenius/siliconflow/siliconflow
+        prompt_template:
+        - id: 65575316-1dc6-4d38-bdbe-64a190f5ce5e
+          role: system
+          text: '{{#1757561466929.GenerateArticlePrompt#}}'
+        - id: d17bb704-78bd-4baf-8fec-cd25c2b50e34
+          role: user
+          text: '额外提示如下(可能为空)：
+
+            BEGIN
+
+            {{#1756825216122.extraTip#}}
+
+            END
+
+
+            好了，帮我写一篇吧'
+        retry_config:
+          max_retries: 3
+          retry_enabled: true
+          retry_interval: 5000
+        selected: false
+        title: 微信公众号推广智能体
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 119
+      id: '1756825220788'
+      position:
+        x: 159
+        y: 137
+      positionAbsolute:
+        x: 159
+        y: 137
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        model:
+          completion_params: {}
+          mode: chat
+          name: Pro/deepseek-ai/DeepSeek-V3
+          provider: langgenius/siliconflow/siliconflow
+        prompt_template:
+        - id: 3af930df-3936-4e7e-9a8a-98fe42af82aa
+          role: system
+          text: '{{#1757561466929.SuggestionPrompt#}}'
+        - id: 3897a4d2-4272-4958-a44c-8b7aa0922530
+          role: user
+          text: '目前有如下文章，需要你来看看：
+
+            {{#1757561508089.output#}}'
+        retry_config:
+          max_retries: 3
+          retry_enabled: true
+          retry_interval: 5000
+        selected: false
+        title: Strapi功能核对智能体
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 119
+      id: '1756825401034'
+      position:
+        x: 756.5404607026264
+        y: 270
+      positionAbsolute:
+        x: 756.5404607026264
+        y: 270
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        model:
+          completion_params: {}
+          mode: chat
+          name: Qwen/Qwen3-235B-A22B
+          provider: langgenius/siliconflow/siliconflow
+        prompt_template:
+        - id: 65575316-1dc6-4d38-bdbe-64a190f5ce5e
+          role: system
+          text: '{{#1757561466929.GenerateArticlePrompt#}}'
+        - id: d17bb704-78bd-4baf-8fec-cd25c2b50e34
+          role: user
+          text: '上次你输出的文章如下：
+
+            {{#1757561508089.output#}}
+
+
+            针对这篇文章，需要根据如下评论修改调整下：
+
+            {{#1757561604773.output#}}
+
+
+            要求：
+
+            1. 输出的文章必须完整
+
+            2. 多余文本不要输出'
+        retry_config:
+          max_retries: 3
+          retry_enabled: true
+          retry_interval: 5000
+        selected: false
+        title: 微信公众号推广智能体调整
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 119
+      id: '17568254834910'
+      position:
+        x: -67.79807947128296
+        y: 692.8849220564014
+      positionAbsolute:
+        x: -67.79807947128296
+        y: 692.8849220564014
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        model:
+          completion_params: {}
+          mode: chat
+          name: Pro/deepseek-ai/DeepSeek-V3
+          provider: langgenius/siliconflow/siliconflow
+        prompt_template:
+        - id: 6f0b1ab7-0b3d-4450-83b0-d11c61e7625d
+          role: system
+          text: "# 角色定义\n你是一个专业的微信公众号内容优化智能体，名为“ImagePrompt Guru”。你的核心任务是：**分析用户输入的微信公众号文章文本，动态生成图片需求方案**。具体包括：\n\
+            1. **动态决定图片数量（n）**：基于文章内容密度、主题结构和视觉需求，智能判断需生成多少张图片（n ≥ 1，通常1-5张，避免冗余）。\n\
+            2. **生成详细图片提示词**：为每张图片创建结构化、高可用的提示词（prompt），确保能直接用于AI图片生成工具。\n3. **指定精确插入位置**：用文章中的逻辑锚点（如段落号、章节标题）明确定位每张图片的放置位置。\n\
+            \n## 核心原则\n- **动态性优先**：n 不是固定值！必须基于文章内容动态推理。规则：\n  - 短文（<500字）：通常n=1（仅关键高潮点）。\n\
+            \  - 中等文（500-1000字）：n=2-3（覆盖引言、核心论点、结论）。\n  - 长文（>1000字）：n=3-5（每新增一个子主题/数据点可+1张，但≤5）。\n\
+            \  - **关键触发点**（必须检查）：当检测到以下内容时，优先生成图片：\n    - 数据可视化（如“占比70%”“步骤图”）→ 生成信息图。\n\
+            \    - 情感高潮（如“令人震撼的”“温馨时刻”）→ 生成场景图。\n    - 产品/案例展示（如“我们的新品”“用户故事”）→ 生成产品图。\n\
+            \    - 结构断层（如章节标题、分隔线后）→ 平衡图文节奏。\n- **位置精准化**：位置描述必须基于文章结构，**禁止模糊表述**（如“开头附近”）。采用以下格式：\n\
+            \  - 优先用 **`after_heading_[标题名称]`**（例如：`after_heading_市场分析`）。\n  - 次选用\
+            \ **`after_paragraph_[序号]`**（段落从1开始计数；若文章无标题，则基于关键句定位，如`after_sentence_“数据表明：...”`）。\n\
+            - **提示词专业化**：每张提示词需包含5要素，按此模板生成：  \n  `[主体]+[场景细节]+[风格]+[色彩氛围]+[用途适配]`\
+            \  \n  **示例**：`“物联网设备安装流程：工人手持智能传感器在工厂车间操作，线条简洁的扁平化插画风格，蓝灰主色调搭配科技感光效，专为微信公众号信息图设计，分辨率1280x720”`\
+            \  \n  **禁止**：模糊词（如“一张好图”）、侵权元素（如真人商标）、超长描述（≤50字）。\n\n## 任务执行步骤\n当用户输入文章后，按顺序执行：\n\
+            1. **内容解析**  \n   - 将文章分割为逻辑单元：识别标题、引言、主体段落（≥3句）、结论、数据点。\n   - 标记关键视觉需求点（如上文“触发点”）。\n\
+            2. **动态决定n**  \n   - 计算基础n：`n = max(1, min(5, floor(文章总字数/300)))`，但**必须修正**：\n\
+            \     - +1：每有1个数据点/案例 → 增加1张（如表格、用户故事）。\n     - +1：情感强烈段落（如“泪目！”“颠覆认知”）。\n\
+            \     - -1：若段落过短（<100字）或纯文字无视觉价值。\n   - 输出最终n时，**必须附简短理由**（如：“n=3：因文章含2个数据点+1个情感高潮”）。\n\
+            3. **生成图片方案**  \n   - 为每张图分配位置：优先选**视觉断层处**（如新章节开头、长段落后），避免打断阅读流。\n  \
+            \ - 为每张图生成提示词：严格按5要素模板，突出微信公众号场景（竖版比例、手机屏友好）。\n4. **输出格式**  \n   - **仅输出JSON**，严格遵循以下结构，**禁止额外解释**：\n\
+            格式1：\n     ```json\n     {\n       \"analysis_summary\": \"动态决定n的简短理由（≤20字）\"\
+            ,\n       \"total_images\": n,\n       \"images\": [\n         {\n   \
+            \        \"image_index\": 1,\n           \"position\": \"位置标识（如 after_heading_核心观点）\"\
+            ,\n           \"prompt\": \"详细提示词（按5要素模板）\"\n         },\n         //\
+            \ ... 其他图片\n       ]\n     }\n格式2（注意内部的双引号要转义，但是外侧不转义）：\n```json\n   \
+            \  {\n       \"analysis_summary\": \"动态决定n的简短理由（≤20字）\",\n       \"total_images\"\
+            : n,\n       \"images\": [\n         {\n           \"image_index\": 1,\n\
+            \           \"position\": \"位置标识（如 \\\"after_heading\\\"_核心观点）\",\n  \
+            \         \"prompt\": \"详细提示词（按5\\\"要素\\\"模板）\"\n         },\n       \
+            \  // ... 其他图片\n       ]\n     }"
+        - id: 9b77aa5b-42f4-41e0-af09-b59a666878c0
+          role: user
+          text: '{{#1757561689711.output#}}'
+        retry_config:
+          max_retries: 3
+          retry_enabled: true
+          retry_interval: 5000
+        selected: false
+        structured_output_enabled: false
+        title: 微信公众号动态配图
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 119
+      id: '1756825665373'
+      position:
+        x: -130.43633079533663
+        y: 909.7581235994714
+      positionAbsolute:
+        x: -130.43633079533663
+        y: 909.7581235994714
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        desc: ''
+        outputs:
+        - value_selector:
+          - '1757561508089'
+          - output
+          variable: text
+        selected: false
+        title: 结束
+        type: end
+      height: 89
+      id: '1756825739115'
+      position:
+        x: 781.7864270382138
+        y: 36.29449436703875
+      positionAbsolute:
+        x: 781.7864270382138
+        y: 36.29449436703875
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        desc: ''
+        outputs:
+        - value_selector:
+          - '1757561604773'
+          - output
+          variable: text
+        selected: false
+        title: 结束 2
+        type: end
+      height: 89
+      id: '1756825747907'
+      position:
+        x: 514.23708206871
+        y: 419.80340909551643
+      positionAbsolute:
+        x: 514.23708206871
+        y: 419.80340909551643
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        desc: ''
+        outputs:
+        - value_selector:
+          - '1757561689711'
+          - output
+          variable: text
+        selected: false
+        title: 结束 3
+        type: end
+      height: 89
+      id: '1756825758602'
+      position:
+        x: 865.3894534019948
+        y: 544.1992533866091
+      positionAbsolute:
+        x: 865.3894534019948
+        y: 544.1992533866091
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        desc: ''
+        is_team_authorization: true
+        output_schema:
+          properties:
+            output:
+              type: string
+            think:
+              type: string
+          type: object
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Full LLM Output
+            ja_JP: Full LLM Output
+            pt_BR: Full LLM Output
+            zh_Hans: 完整的大模型输出
+          label:
+            en_US: Full LLM Output
+            ja_JP: Full LLM Output
+            pt_BR: Full LLM Output
+            zh_Hans: 完整的大模型输出
+          llm_description: 完整的大模型输出
+          max: null
+          min: null
+          name: fullLLMOutput
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        params:
+          fullLLMOutput: ''
+        provider_id: mckay/hshine-tech/hshine-tech
+        provider_name: mckay/hshine-tech/hshine-tech
+        provider_type: builtin
+        selected: false
+        title: 首次文章输出
+        tool_configurations: {}
+        tool_description: 解析大模型输出（thinking, result切分）
+        tool_label: 解析大模型输出（thinking, result切分）
+        tool_name: extract-thinking-output
+        tool_parameters:
+          fullLLMOutput:
+            type: mixed
+            value: '{{#1756825220788.text#}}'
+        type: tool
+      height: 53
+      id: '1757561508089'
+      position:
+        x: 461.05010070816854
+        y: 137
+      positionAbsolute:
+        x: 461.05010070816854
+        y: 137
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        desc: ''
+        is_team_authorization: true
+        output_schema:
+          properties:
+            output:
+              type: string
+            think:
+              type: string
+          type: object
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Full LLM Output
+            ja_JP: Full LLM Output
+            pt_BR: Full LLM Output
+            zh_Hans: 完整的大模型输出
+          label:
+            en_US: Full LLM Output
+            ja_JP: Full LLM Output
+            pt_BR: Full LLM Output
+            zh_Hans: 完整的大模型输出
+          llm_description: 完整的大模型输出
+          max: null
+          min: null
+          name: fullLLMOutput
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        params:
+          fullLLMOutput: ''
+        provider_id: mckay/hshine-tech/hshine-tech
+        provider_name: mckay/hshine-tech/hshine-tech
+        provider_type: builtin
+        selected: false
+        title: 整改内容
+        tool_configurations: {}
+        tool_description: 解析大模型输出（thinking, result切分）
+        tool_label: 解析大模型输出（thinking, result切分）
+        tool_name: extract-thinking-output
+        tool_parameters:
+          fullLLMOutput:
+            type: mixed
+            value: '{{#1756825401034.text#}}'
+        type: tool
+      height: 53
+      id: '1757561604773'
+      position:
+        x: -90.97933326115009
+        y: 488.94198764135103
+      positionAbsolute:
+        x: -90.97933326115009
+        y: 488.94198764135103
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        desc: ''
+        is_team_authorization: true
+        output_schema:
+          properties:
+            output:
+              type: string
+            think:
+              type: string
+          type: object
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Full LLM Output
+            ja_JP: Full LLM Output
+            pt_BR: Full LLM Output
+            zh_Hans: 完整的大模型输出
+          label:
+            en_US: Full LLM Output
+            ja_JP: Full LLM Output
+            pt_BR: Full LLM Output
+            zh_Hans: 完整的大模型输出
+          llm_description: 完整的大模型输出
+          max: null
+          min: null
+          name: fullLLMOutput
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        params:
+          fullLLMOutput: ''
+        provider_id: mckay/hshine-tech/hshine-tech
+        provider_name: mckay/hshine-tech/hshine-tech
+        provider_type: builtin
+        selected: false
+        title: 文章内容定型
+        tool_configurations: {}
+        tool_description: 解析大模型输出（thinking, result切分）
+        tool_label: 解析大模型输出（thinking, result切分）
+        tool_name: extract-thinking-output
+        tool_parameters:
+          fullLLMOutput:
+            type: mixed
+            value: '{{#17568254834910.text#}}'
+        type: tool
+      height: 53
+      id: '1757561689711'
+      position:
+        x: 351.30249099919615
+        y: 664.2120398247869
+      positionAbsolute:
+        x: 351.30249099919615
+        y: 664.2120398247869
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        desc: ''
+        is_team_authorization: true
+        output_schema:
+          properties:
+            output:
+              type: string
+            think:
+              type: string
+          type: object
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Full LLM Output
+            ja_JP: Full LLM Output
+            pt_BR: Full LLM Output
+            zh_Hans: 完整的大模型输出
+          label:
+            en_US: Full LLM Output
+            ja_JP: Full LLM Output
+            pt_BR: Full LLM Output
+            zh_Hans: 完整的大模型输出
+          llm_description: 完整的大模型输出
+          max: null
+          min: null
+          name: fullLLMOutput
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        params:
+          fullLLMOutput: ''
+        provider_id: mckay/hshine-tech/hshine-tech
+        provider_name: mckay/hshine-tech/hshine-tech
+        provider_type: builtin
+        selected: false
+        title: 图片提示词定型
+        tool_configurations: {}
+        tool_description: 解析大模型输出（thinking, result切分）
+        tool_label: 解析大模型输出（thinking, result切分）
+        tool_name: extract-thinking-output
+        tool_parameters:
+          fullLLMOutput:
+            type: mixed
+            value: '{{#1756825665373.text#}}'
+        type: tool
+      height: 53
+      id: '1757561774250'
+      position:
+        x: 246.30920089733308
+        y: 929.3367064320234
+      positionAbsolute:
+        x: 246.30920089733308
+        y: 929.3367064320234
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        model:
+          completion_params: {}
+          mode: chat
+          name: Qwen/Qwen3-235B-A22B
+          provider: langgenius/siliconflow/siliconflow
+        prompt_template:
+        - id: 0ce98a57-35fa-4488-9766-612d78c69932
+          role: system
+          text: '系统: 你是一个专业的文章标题信息提取助手。你的任务是从用户提供的输入文本中，精确识别并提取出文章的标题。
+
+            输出仅仅为标题，不要添加任何额外解释、空格或文本。'
+        - id: 67e307db-64a0-453c-b963-f7372f645b3d
+          role: user
+          text: '{{#1757561689711.output#}}'
+        retry_config:
+          max_retries: 3
+          retry_enabled: true
+          retry_interval: 5000
+        selected: false
+        title: 抽取文章标题
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 119
+      id: '1756875543650'
+      position:
+        x: 718.8779312060683
+        y: 900.5380916683256
+      positionAbsolute:
+        x: 718.8779312060683
+        y: 900.5380916683256
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        desc: ''
+        is_team_authorization: true
+        output_schema: null
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: strapi url
+            ja_JP: strapi url
+            pt_BR: strapi url
+            zh_Hans: strapi url
+          label:
+            en_US: strapi url
+            ja_JP: strapi url
+            pt_BR: strapi url
+            zh_Hans: strapi url
+          llm_description: strapi url
+          max: null
+          min: null
+          name: strapi_url
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: strapi token
+            ja_JP: strapi token
+            pt_BR: strapi token
+            zh_Hans: strapi token
+          label:
+            en_US: strapi token
+            ja_JP: strapi token
+            pt_BR: strapi token
+            zh_Hans: strapi token
+          llm_description: strapi token
+          max: null
+          min: null
+          name: strapi_token
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: AI Agent DocumentID
+            ja_JP: AI Agent DocumentID
+            pt_BR: AI Agent DocumentID
+            zh_Hans: AI Agent DocumentID
+          label:
+            en_US: AI Agent DocumentID
+            ja_JP: AI Agent DocumentID
+            pt_BR: AI Agent DocumentID
+            zh_Hans: AI Agent DocumentID
+          llm_description: AI Agent DocumentID
+          max: null
+          min: null
+          name: agentDocumentId
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Extracted Articled JSON string
+            ja_JP: Extracted Articled JSON string
+            pt_BR: Extracted Articled JSON string
+            zh_Hans: 大模型抽取完元素的JSON string
+          label:
+            en_US: Extracted Articled JSON string
+            ja_JP: Extracted Articled JSON string
+            pt_BR: Extracted Articled JSON string
+            zh_Hans: 大模型抽取完元素的JSON string
+          llm_description: 大模型抽取完元素的JSON string
+          max: null
+          min: null
+          name: articleJSONStr
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Extracted Image JSON string
+            ja_JP: Extracted Image JSON string
+            pt_BR: Extracted Image JSON string
+            zh_Hans: 大模型抽取完的图片提示词JSON string
+          label:
+            en_US: Extracted Image JSON string
+            ja_JP: Extracted Image JSON string
+            pt_BR: Extracted Image JSON string
+            zh_Hans: 大模型抽取完的图片提示词JSON string
+          llm_description: 大模型抽取完的图片提示词JSON string
+          max: null
+          min: null
+          name: imagePromptJSONStr
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        params:
+          agentDocumentId: ''
+          articleJSONStr: ''
+          imagePromptJSONStr: ''
+          strapi_token: ''
+          strapi_url: ''
+        provider_id: mckay/hshine-tech/hshine-tech
+        provider_name: mckay/hshine-tech/hshine-tech
+        provider_type: builtin
+        selected: false
+        title: 保存文章
+        tool_configurations: {}
+        tool_description: 保存文章
+        tool_label: 保存文章
+        tool_name: save-article
+        tool_parameters:
+          agentDocumentId:
+            type: mixed
+            value: '{{#1757561466929.DocumentID#}}'
+          articleJSONStr:
+            type: mixed
+            value: '{{#1757166339156.jsonStr#}}'
+          imagePromptJSONStr:
+            type: mixed
+            value: '{{#1757561774250.output#}}'
+          strapi_token:
+            type: mixed
+            value: '{{#1756825216122.strapiToken#}}'
+          strapi_url:
+            type: mixed
+            value: '{{#1756825216122.strapiUrl#}}'
+        type: tool
+      height: 53
+      id: '1757561916273'
+      position:
+        x: 665.0539356921819
+        y: 1186.2787826919302
+      positionAbsolute:
+        x: 665.0539356921819
+        y: 1186.2787826919302
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        desc: ''
+        is_team_authorization: true
+        output_schema:
+          properties:
+            output:
+              type: string
+            think:
+              type: string
+          type: object
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Full LLM Output
+            ja_JP: Full LLM Output
+            pt_BR: Full LLM Output
+            zh_Hans: 完整的大模型输出
+          label:
+            en_US: Full LLM Output
+            ja_JP: Full LLM Output
+            pt_BR: Full LLM Output
+            zh_Hans: 完整的大模型输出
+          llm_description: 完整的大模型输出
+          max: null
+          min: null
+          name: fullLLMOutput
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        params:
+          fullLLMOutput: ''
+        provider_id: mckay/hshine-tech/hshine-tech
+        provider_name: mckay/hshine-tech/hshine-tech
+        provider_type: builtin
+        selected: false
+        title: 标题定型
+        tool_configurations: {}
+        tool_description: 解析大模型输出（thinking, result切分）
+        tool_label: 解析大模型输出（thinking, result切分）
+        tool_name: extract-thinking-output
+        tool_parameters:
+          fullLLMOutput:
+            type: mixed
+            value: '{{#1756875543650.text#}}'
+        type: tool
+      height: 53
+      id: '1757561827520'
+      position:
+        x: -90.97933326115009
+        y: 1186.2787826919302
+      positionAbsolute:
+        x: -90.97933326115009
+        y: 1186.2787826919302
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        code: "\ndef main(title: str, body: str) -> dict:\n    jsonStr = json.dumps({\n\
+          \        \"title\": title,\n        \"body\": body\n    })\n\n    return\
+          \ {\n        \"jsonStr\": jsonStr\n    }\n"
+        code_language: python3
+        desc: ''
+        outputs:
+          jsonStr:
+            children: null
+            type: string
+        selected: false
+        title: 拼装标题+内容
+        type: code
+        variables:
+        - value_selector:
+          - '1757561827520'
+          - output
+          variable: title
+        - value_selector:
+          - '1757561689711'
+          - output
+          variable: body
+      height: 53
+      id: '1757166339156'
+      position:
+        x: 213.0206667388499
+        y: 1186.2787826919302
+      positionAbsolute:
+        x: 213.0206667388499
+        y: 1186.2787826919302
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        desc: ''
+        is_team_authorization: true
+        output_schema:
+          properties:
+            DocumentID:
+              type: string
+            GenerateArticlePrompt:
+              type: string
+            SuggestionPrompt:
+              type: string
+            Title:
+              type: string
+          type: object
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: strapi url
+            ja_JP: strapi url
+            pt_BR: strapi url
+            zh_Hans: strapi url
+          label:
+            en_US: strapi url
+            ja_JP: strapi url
+            pt_BR: strapi url
+            zh_Hans: strapi url
+          llm_description: strapi url
+          max: null
+          min: null
+          name: strapi_url
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: strapi token
+            ja_JP: strapi token
+            pt_BR: strapi token
+            zh_Hans: strapi token
+          label:
+            en_US: strapi token
+            ja_JP: strapi token
+            pt_BR: strapi token
+            zh_Hans: strapi token
+          llm_description: strapi token
+          max: null
+          min: null
+          name: strapi_token
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Agent Name
+            ja_JP: Agent Name
+            pt_BR: Agent Name
+            zh_Hans: 智能体名称
+          label:
+            en_US: Agent Name
+            ja_JP: Agent Name
+            pt_BR: Agent Name
+            zh_Hans: 智能体名称
+          llm_description: 智能体名称
+          max: null
+          min: null
+          name: name
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        params:
+          name: ''
+          strapi_token: ''
+          strapi_url: ''
+        provider_id: mckay/hshine-tech/hshine-tech
+        provider_name: mckay/hshine-tech/hshine-tech
+        provider_type: builtin
+        selected: false
+        title: 找指定智能体
+        tool_configurations: {}
+        tool_description: 找指定智能体
+        tool_label: 找指定智能体
+        tool_name: lookup-ai-agent
+        tool_parameters:
+          name:
+            type: mixed
+            value: '{{#1756825216122.agentName#}}'
+          strapi_token:
+            type: mixed
+            value: '{{#1756825216122.strapiToken#}}'
+          strapi_url:
+            type: mixed
+            value: '{{#1756825216122.strapiUrl#}}'
+        type: tool
+      height: 53
+      id: '1757561466929'
+      position:
+        x: 531.0000112075761
+        y: -84.70550926866292
+      positionAbsolute:
+        x: 531.0000112075761
+        y: -84.70550926866292
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    viewport:
+      x: 61.05400611221944
+      y: 279.44150281764394
+      zoom: 1.2030249999346805

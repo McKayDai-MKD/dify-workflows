@@ -1,0 +1,759 @@
+app:
+  description: ''
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  mode: workflow
+  name: 微信公众号文章润色
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/siliconflow:0.0.20@a0297ff9ba92d57b12efa51dad87bbf68f6556979d2f32ed15fc833a3a1f4f39
+- current_identifier: null
+  type: package
+  value:
+    plugin_unique_identifier: mckay/hshine-tech:0.0.1@2237505467916c6fd378b7e22bf7fe0ed5aef241fefbb1e2b25d1e8bd8c7d92b
+kind: app
+version: 0.3.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        image_file_size_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInLoop: false
+        sourceType: start
+        targetType: tool
+      id: 1756825216122-source-1757561189983-target
+      source: '1756825216122'
+      sourceHandle: source
+      target: '1757561189983'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: tool
+        targetType: tool
+      id: 1757561189983-source-1757561222630-target
+      source: '1757561189983'
+      sourceHandle: source
+      target: '1757561222630'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: tool
+        targetType: llm
+      id: 1757561222630-source-1756825220788-target
+      source: '1757561222630'
+      sourceHandle: source
+      target: '1756825220788'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: llm
+        targetType: tool
+      id: 1756825220788-source-1757561293870-target
+      source: '1756825220788'
+      sourceHandle: source
+      target: '1757561293870'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: tool
+        targetType: end
+      id: 1757561293870-source-1756825739115-target
+      source: '1757561293870'
+      sourceHandle: source
+      target: '1756825739115'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: tool
+        targetType: tool
+      id: 1757561293870-source-1757561343469-target
+      source: '1757561293870'
+      sourceHandle: source
+      target: '1757561343469'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: tool
+        targetType: end
+      id: 1757561343469-source-1757558104646-target
+      source: '1757561343469'
+      sourceHandle: source
+      target: '1757558104646'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        desc: ''
+        selected: true
+        title: 开始
+        type: start
+        variables:
+        - label: strapiToken
+          max_length: 300
+          options: []
+          required: true
+          type: paragraph
+          variable: strapiToken
+        - label: strapiUrl
+          max_length: 300
+          options: []
+          required: true
+          type: paragraph
+          variable: strapiUrl
+        - label: 额外提示
+          max_length: 256
+          options: []
+          required: false
+          type: text-input
+          variable: extraTip
+        - allowed_file_extensions: []
+          allowed_file_types:
+          - image
+          allowed_file_upload_methods:
+          - local_file
+          - remote_url
+          label: 文章documentId
+          max_length: 250
+          options: []
+          required: true
+          type: text-input
+          variable: articleDocumentId
+      height: 167
+      id: '1756825216122'
+      position:
+        x: 117.0268466963525
+        y: -360.88729285427536
+      positionAbsolute:
+        x: 117.0268466963525
+        y: -360.88729285427536
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        model:
+          completion_params: {}
+          mode: chat
+          name: Qwen/Qwen3-235B-A22B
+          provider: langgenius/siliconflow/siliconflow
+        prompt_template:
+        - id: 65575316-1dc6-4d38-bdbe-64a190f5ce5e
+          role: system
+          text: '{{#1757561222630.GenerateArticlePrompt#}}'
+        - id: d17bb704-78bd-4baf-8fec-cd25c2b50e34
+          role: user
+          text: '如今有一篇现成的文章需要你来润色下，文章如下：
+
+            BEGIN
+
+            {{#1757561189983.Content#}}
+
+            END
+
+
+            额外提示如下(可能为空)：
+
+            BEGIN
+
+            {{#1756825216122.extraTip#}}
+
+            END
+
+
+            好了，帮我润色下。'
+        retry_config:
+          max_retries: 3
+          retry_enabled: true
+          retry_interval: 5000
+        selected: false
+        title: 微信公众号推广智能体
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 119
+      id: '1756825220788'
+      position:
+        x: 159
+        y: 137
+      positionAbsolute:
+        x: 159
+        y: 137
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        desc: ''
+        outputs:
+        - value_selector:
+          - '1757561293870'
+          - output
+          variable: text
+        selected: false
+        title: 结束
+        type: end
+      height: 89
+      id: '1756825739115'
+      position:
+        x: 951.7864321462237
+        y: 31.517291078365417
+      positionAbsolute:
+        x: 951.7864321462237
+        y: 31.517291078365417
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        desc: ''
+        is_team_authorization: true
+        output_schema:
+          properties:
+            output:
+              type: string
+            think:
+              type: string
+          type: object
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Full LLM Output
+            ja_JP: Full LLM Output
+            pt_BR: Full LLM Output
+            zh_Hans: 完整的大模型输出
+          label:
+            en_US: Full LLM Output
+            ja_JP: Full LLM Output
+            pt_BR: Full LLM Output
+            zh_Hans: 完整的大模型输出
+          llm_description: 完整的大模型输出
+          max: null
+          min: null
+          name: fullLLMOutput
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        params:
+          fullLLMOutput: ''
+        provider_id: mckay/hshine-tech/hshine-tech
+        provider_name: mckay/hshine-tech/hshine-tech
+        provider_type: builtin
+        selected: false
+        title: 解析大模型输出（thinking, result切分）
+        tool_configurations: {}
+        tool_description: 解析大模型输出（thinking, result切分）
+        tool_label: 解析大模型输出（thinking, result切分）
+        tool_name: extract-thinking-output
+        tool_parameters:
+          fullLLMOutput:
+            type: mixed
+            value: '{{#1756825220788.text#}}'
+        type: tool
+      height: 53
+      id: '1757561293870'
+      position:
+        x: 515.0501023307128
+        y: 147.00000030047116
+      positionAbsolute:
+        x: 515.0501023307128
+        y: 147.00000030047116
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        desc: ''
+        is_team_authorization: true
+        output_schema:
+          properties:
+            DocumentID:
+              type: string
+            GenerateArticlePrompt:
+              type: string
+            SuggestionPrompt:
+              type: string
+            Title:
+              type: string
+          type: object
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: strapi url
+            ja_JP: strapi url
+            pt_BR: strapi url
+            zh_Hans: strapi url
+          label:
+            en_US: strapi url
+            ja_JP: strapi url
+            pt_BR: strapi url
+            zh_Hans: strapi url
+          llm_description: strapi url
+          max: null
+          min: null
+          name: strapi_url
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: strapi token
+            ja_JP: strapi token
+            pt_BR: strapi token
+            zh_Hans: strapi token
+          label:
+            en_US: strapi token
+            ja_JP: strapi token
+            pt_BR: strapi token
+            zh_Hans: strapi token
+          llm_description: strapi token
+          max: null
+          min: null
+          name: strapi_token
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Agent Name
+            ja_JP: Agent Name
+            pt_BR: Agent Name
+            zh_Hans: 智能体名称
+          label:
+            en_US: Agent Name
+            ja_JP: Agent Name
+            pt_BR: Agent Name
+            zh_Hans: 智能体名称
+          llm_description: 智能体名称
+          max: null
+          min: null
+          name: name
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        params:
+          name: ''
+          strapi_token: ''
+          strapi_url: ''
+        provider_id: mckay/hshine-tech/hshine-tech
+        provider_name: mckay/hshine-tech/hshine-tech
+        provider_type: builtin
+        selected: false
+        title: 找指定智能体
+        tool_configurations: {}
+        tool_description: 找指定智能体
+        tool_label: 找指定智能体
+        tool_name: lookup-ai-agent
+        tool_parameters:
+          name:
+            type: mixed
+            value: '{{#1757561189983.AIAgentName#}}'
+          strapi_token:
+            type: mixed
+            value: '{{#1756825216122.strapiToken#}}'
+          strapi_url:
+            type: mixed
+            value: '{{#1756825216122.strapiUrl#}}'
+        type: tool
+      height: 53
+      id: '1757561222630'
+      position:
+        x: 531.0000112075761
+        y: -85.48271243714706
+      positionAbsolute:
+        x: 531.0000112075761
+        y: -85.48271243714706
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        desc: ''
+        is_team_authorization: true
+        output_schema:
+          properties:
+            AIAgentDocumentID:
+              type: string
+            AIAgentName:
+              type: string
+            Content:
+              type: string
+            DocumentID:
+              type: string
+            ProcessStatus:
+              type: string
+            Title:
+              type: string
+          type: object
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: strapi url
+            ja_JP: strapi url
+            pt_BR: strapi url
+            zh_Hans: strapi url
+          label:
+            en_US: strapi url
+            ja_JP: strapi url
+            pt_BR: strapi url
+            zh_Hans: strapi url
+          llm_description: strapi url
+          max: null
+          min: null
+          name: strapi_url
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: strapi token
+            ja_JP: strapi token
+            pt_BR: strapi token
+            zh_Hans: strapi token
+          label:
+            en_US: strapi token
+            ja_JP: strapi token
+            pt_BR: strapi token
+            zh_Hans: strapi token
+          llm_description: strapi token
+          max: null
+          min: null
+          name: strapi_token
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: DocumentID
+            ja_JP: DocumentID
+            pt_BR: DocumentID
+            zh_Hans: 文章的documentId
+          label:
+            en_US: DocumentID
+            ja_JP: DocumentID
+            pt_BR: DocumentID
+            zh_Hans: 文章的documentId
+          llm_description: 文章的documentId
+          max: null
+          min: null
+          name: documentId
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        params:
+          documentId: ''
+          strapi_token: ''
+          strapi_url: ''
+        provider_id: mckay/hshine-tech/hshine-tech
+        provider_name: mckay/hshine-tech/hshine-tech
+        provider_type: builtin
+        selected: false
+        title: 找指定文章
+        tool_configurations: {}
+        tool_description: 找指定文章
+        tool_label: 找指定文章
+        tool_name: lookup-article
+        tool_parameters:
+          documentId:
+            type: mixed
+            value: '{{#1756825216122.articleDocumentId#}}'
+          strapi_token:
+            type: mixed
+            value: '{{#1756825216122.strapiToken#}}'
+          strapi_url:
+            type: mixed
+            value: '{{#1756825216122.strapiUrl#}}'
+        type: tool
+      height: 53
+      id: '1757561189983'
+      position:
+        x: 164.5735087434103
+        y: -96.96855014842
+      positionAbsolute:
+        x: 164.5735087434103
+        y: -96.96855014842
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        desc: ''
+        is_team_authorization: true
+        output_schema: null
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: strapi url
+            ja_JP: strapi url
+            pt_BR: strapi url
+            zh_Hans: strapi url
+          label:
+            en_US: strapi url
+            ja_JP: strapi url
+            pt_BR: strapi url
+            zh_Hans: strapi url
+          llm_description: strapi url
+          max: null
+          min: null
+          name: strapi_url
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: strapi token
+            ja_JP: strapi token
+            pt_BR: strapi token
+            zh_Hans: strapi token
+          label:
+            en_US: strapi token
+            ja_JP: strapi token
+            pt_BR: strapi token
+            zh_Hans: strapi token
+          llm_description: strapi token
+          max: null
+          min: null
+          name: strapi_token
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Article DocumentID
+            ja_JP: Article DocumentID
+            pt_BR: Article DocumentID
+            zh_Hans: 文章DocumentID
+          label:
+            en_US: Article DocumentID
+            ja_JP: Article DocumentID
+            pt_BR: Article DocumentID
+            zh_Hans: 文章DocumentID
+          llm_description: Article DocumentID
+          max: null
+          min: null
+          name: DocumentID
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Content
+            ja_JP: Content
+            pt_BR: Content
+            zh_Hans: Content
+          label:
+            en_US: Content
+            ja_JP: Content
+            pt_BR: Content
+            zh_Hans: Content
+          llm_description: Content
+          max: null
+          min: null
+          name: Content
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        params:
+          Content: ''
+          DocumentID: ''
+          strapi_token: ''
+          strapi_url: ''
+        provider_id: mckay/hshine-tech/hshine-tech
+        provider_name: mckay/hshine-tech/hshine-tech
+        provider_type: builtin
+        selected: false
+        title: 保存文章内容
+        tool_configurations: {}
+        tool_description: 保存文章Content
+        tool_label: 保存文章内容
+        tool_name: save-article-content
+        tool_parameters:
+          Content:
+            type: mixed
+            value: '{{#1757561293870.output#}}'
+          DocumentID:
+            type: mixed
+            value: '{{#1757561189983.DocumentID#}}'
+          strapi_token:
+            type: mixed
+            value: '{{#1756825216122.strapiToken#}}'
+          strapi_url:
+            type: mixed
+            value: '{{#1756825216122.strapiUrl#}}'
+        type: tool
+      height: 53
+      id: '1757561343469'
+      position:
+        x: 951.7864321462237
+        y: 211.30018218728378
+      positionAbsolute:
+        x: 951.7864321462237
+        y: 211.30018218728378
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        desc: ''
+        outputs:
+        - value_selector:
+          - '1757561343469'
+          - json
+          variable: json
+        selected: false
+        title: 结束 2
+        type: end
+      height: 89
+      id: '1757558104646'
+      position:
+        x: 1255.7864321462237
+        y: 211.30018218728378
+      positionAbsolute:
+        x: 1255.7864321462237
+        y: 211.30018218728378
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    viewport:
+      x: 185.7136092522826
+      y: 462.6998254987735
+      zoom: 0.9999999699528858

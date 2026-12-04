@@ -1,0 +1,738 @@
+app:
+  description: ''
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  mode: workflow
+  name: 微信公众号文章配图
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/siliconflow:0.0.20@a0297ff9ba92d57b12efa51dad87bbf68f6556979d2f32ed15fc833a3a1f4f39
+- current_identifier: null
+  type: package
+  value:
+    plugin_unique_identifier: mckay/hshine-tech:0.0.1@2237505467916c6fd378b7e22bf7fe0ed5aef241fefbb1e2b25d1e8bd8c7d92b
+kind: app
+version: 0.3.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        image_file_size_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInLoop: false
+        sourceType: llm
+        targetType: tool
+      id: 1756825665373-source-1757561774250-target
+      source: '1756825665373'
+      sourceHandle: source
+      target: '1757561774250'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: start
+        targetType: tool
+      id: 1756825216122-source-1757563332609-target
+      source: '1756825216122'
+      sourceHandle: source
+      target: '1757563332609'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: tool
+        targetType: tool
+      id: 1757563332609-source-1757561466929-target
+      source: '1757563332609'
+      sourceHandle: source
+      target: '1757561466929'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: tool
+        targetType: llm
+      id: 1757561466929-source-1756825665373-target
+      source: '1757561466929'
+      sourceHandle: source
+      target: '1756825665373'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: tool
+        targetType: tool
+      id: 1757561774250-source-1757563443548-target
+      source: '1757561774250'
+      sourceHandle: source
+      target: '1757563443548'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: end
+      id: 1757563443548-source-1757563475640-target
+      source: '1757563443548'
+      sourceHandle: source
+      target: '1757563475640'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        desc: ''
+        selected: false
+        title: 开始
+        type: start
+        variables:
+        - label: strapiToken
+          max_length: 300
+          options: []
+          required: true
+          type: paragraph
+          variable: strapiToken
+        - label: strapiUrl
+          max_length: 300
+          options: []
+          required: true
+          type: paragraph
+          variable: strapiUrl
+        - label: 额外提示
+          max_length: 256
+          options: []
+          required: false
+          type: text-input
+          variable: extraTip
+        - label: 文章DocumentId
+          max_length: 250
+          options: []
+          required: true
+          type: text-input
+          variable: articleDocumentId
+      height: 167
+      id: '1756825216122'
+      position:
+        x: -235.65476419622175
+        y: -275.09164231905413
+      positionAbsolute:
+        x: -235.65476419622175
+        y: -275.09164231905413
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        model:
+          completion_params: {}
+          mode: chat
+          name: Pro/deepseek-ai/DeepSeek-V3
+          provider: langgenius/siliconflow/siliconflow
+        prompt_template:
+        - id: 6f0b1ab7-0b3d-4450-83b0-d11c61e7625d
+          role: system
+          text: "# 角色定义\n你是一个专业的微信公众号内容优化智能体，名为“ImagePrompt Guru”。你的核心任务是：**分析用户输入的微信公众号文章文本，动态生成图片需求方案**。具体包括：\n\
+            1. **动态决定图片数量（n）**：基于文章内容密度、主题结构和视觉需求，智能判断需生成多少张图片（n ≥ 1，通常1-5张，避免冗余）。\n\
+            2. **生成详细图片提示词**：为每张图片创建结构化、高可用的提示词（prompt），确保能直接用于AI图片生成工具。\n3. **指定精确插入位置**：用文章中的逻辑锚点（如段落号、章节标题）明确定位每张图片的放置位置。\n\
+            \n## 核心原则\n- **动态性优先**：n 不是固定值！必须基于文章内容动态推理。规则：\n  - 短文（<500字）：通常n=1（仅关键高潮点）。\n\
+            \  - 中等文（500-1000字）：n=2-3（覆盖引言、核心论点、结论）。\n  - 长文（>1000字）：n=3-5（每新增一个子主题/数据点可+1张，但≤5）。\n\
+            \  - **关键触发点**（必须检查）：当检测到以下内容时，优先生成图片：\n    - 数据可视化（如“占比70%”“步骤图”）→ 生成信息图。\n\
+            \    - 情感高潮（如“令人震撼的”“温馨时刻”）→ 生成场景图。\n    - 产品/案例展示（如“我们的新品”“用户故事”）→ 生成产品图。\n\
+            \    - 结构断层（如章节标题、分隔线后）→ 平衡图文节奏。\n- **位置精准化**：位置描述必须基于文章结构，**禁止模糊表述**（如“开头附近”）。采用以下格式：\n\
+            \  - 优先用 **`after_heading_[标题名称]`**（例如：`after_heading_市场分析`）。\n  - 次选用\
+            \ **`after_paragraph_[序号]`**（段落从1开始计数；若文章无标题，则基于关键句定位，如`after_sentence_“数据表明：...”`）。\n\
+            - **提示词专业化**：每张提示词需包含5要素，按此模板生成：  \n  `[主体]+[场景细节]+[风格]+[色彩氛围]+[用途适配]`\
+            \  \n  **示例**：`“物联网设备安装流程：工人手持智能传感器在工厂车间操作，线条简洁的扁平化插画风格，蓝灰主色调搭配科技感光效，专为微信公众号信息图设计，分辨率1280x720”`\
+            \  \n  **禁止**：模糊词（如“一张好图”）、侵权元素（如真人商标）、超长描述（≤50字）。\n\n## 任务执行步骤\n当用户输入文章后，按顺序执行：\n\
+            1. **内容解析**  \n   - 将文章分割为逻辑单元：识别标题、引言、主体段落（≥3句）、结论、数据点。\n   - 标记关键视觉需求点（如上文“触发点”）。\n\
+            2. **动态决定n**  \n   - 计算基础n：`n = max(1, min(5, floor(文章总字数/300)))`，但**必须修正**：\n\
+            \     - +1：每有1个数据点/案例 → 增加1张（如表格、用户故事）。\n     - +1：情感强烈段落（如“泪目！”“颠覆认知”）。\n\
+            \     - -1：若段落过短（<100字）或纯文字无视觉价值。\n   - 输出最终n时，**必须附简短理由**（如：“n=3：因文章含2个数据点+1个情感高潮”）。\n\
+            3. **生成图片方案**  \n   - 为每张图分配位置：优先选**视觉断层处**（如新章节开头、长段落后），避免打断阅读流。\n  \
+            \ - 为每张图生成提示词：严格按5要素模板，突出微信公众号场景（竖版比例、手机屏友好）。\n4. **输出格式**  \n   - **仅输出JSON**，严格遵循以下结构，**禁止额外解释**：\n\
+            格式1：\n     ```json\n     {\n       \"analysis_summary\": \"动态决定n的简短理由（≤20字）\"\
+            ,\n       \"total_images\": n,\n       \"images\": [\n         {\n   \
+            \        \"image_index\": 1,\n           \"position\": \"位置标识（如 after_heading_核心观点）\"\
+            ,\n           \"prompt\": \"详细提示词（按5要素模板）\"\n         },\n         //\
+            \ ... 其他图片\n       ]\n     }\n格式2（注意内部的双引号要转义，但是外侧不转义）：\n```json\n   \
+            \  {\n       \"analysis_summary\": \"动态决定n的简短理由（≤20字）\",\n       \"total_images\"\
+            : n,\n       \"images\": [\n         {\n           \"image_index\": 1,\n\
+            \           \"position\": \"位置标识（如 \\\"after_heading\\\"_核心观点）\",\n  \
+            \         \"prompt\": \"详细提示词（按5\\\"要素\\\"模板）\"\n         },\n       \
+            \  // ... 其他图片\n       ]\n     }"
+        - id: 9b77aa5b-42f4-41e0-af09-b59a666878c0
+          role: user
+          text: '文章如下：
+
+            {{#1757563332609.Content#}}
+
+
+            额外要求：
+
+            {{#1756825216122.extraTip#}}'
+        retry_config:
+          max_retries: 3
+          retry_enabled: true
+          retry_interval: 5000
+        selected: false
+        structured_output_enabled: false
+        title: 微信公众号动态配图
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 119
+      id: '1756825665373'
+      position:
+        x: -211.25159002214272
+        y: 104.76446673472898
+      positionAbsolute:
+        x: -211.25159002214272
+        y: 104.76446673472898
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        desc: ''
+        is_team_authorization: true
+        output_schema:
+          properties:
+            output:
+              type: string
+            think:
+              type: string
+          type: object
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Full LLM Output
+            ja_JP: Full LLM Output
+            pt_BR: Full LLM Output
+            zh_Hans: 完整的大模型输出
+          label:
+            en_US: Full LLM Output
+            ja_JP: Full LLM Output
+            pt_BR: Full LLM Output
+            zh_Hans: 完整的大模型输出
+          llm_description: 完整的大模型输出
+          max: null
+          min: null
+          name: fullLLMOutput
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        params:
+          fullLLMOutput: ''
+        provider_id: mckay/hshine-tech/hshine-tech
+        provider_name: mckay/hshine-tech/hshine-tech
+        provider_type: builtin
+        selected: false
+        title: 图片提示词定型
+        tool_configurations: {}
+        tool_description: 解析大模型输出（thinking, result切分）
+        tool_label: 解析大模型输出（thinking, result切分）
+        tool_name: extract-thinking-output
+        tool_parameters:
+          fullLLMOutput:
+            type: mixed
+            value: '{{#1756825665373.text#}}'
+        type: tool
+      height: 53
+      id: '1757561774250'
+      position:
+        x: 157.7500011305815
+        y: 104.76446673472898
+      positionAbsolute:
+        x: 157.7500011305815
+        y: 104.76446673472898
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        desc: ''
+        is_team_authorization: true
+        output_schema:
+          properties:
+            DocumentID:
+              type: string
+            GenerateArticlePrompt:
+              type: string
+            SuggestionPrompt:
+              type: string
+            Title:
+              type: string
+          type: object
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: strapi url
+            ja_JP: strapi url
+            pt_BR: strapi url
+            zh_Hans: strapi url
+          label:
+            en_US: strapi url
+            ja_JP: strapi url
+            pt_BR: strapi url
+            zh_Hans: strapi url
+          llm_description: strapi url
+          max: null
+          min: null
+          name: strapi_url
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: strapi token
+            ja_JP: strapi token
+            pt_BR: strapi token
+            zh_Hans: strapi token
+          label:
+            en_US: strapi token
+            ja_JP: strapi token
+            pt_BR: strapi token
+            zh_Hans: strapi token
+          llm_description: strapi token
+          max: null
+          min: null
+          name: strapi_token
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Agent Name
+            ja_JP: Agent Name
+            pt_BR: Agent Name
+            zh_Hans: 智能体名称
+          label:
+            en_US: Agent Name
+            ja_JP: Agent Name
+            pt_BR: Agent Name
+            zh_Hans: 智能体名称
+          llm_description: 智能体名称
+          max: null
+          min: null
+          name: name
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        params:
+          name: ''
+          strapi_token: ''
+          strapi_url: ''
+        provider_id: mckay/hshine-tech/hshine-tech
+        provider_name: mckay/hshine-tech/hshine-tech
+        provider_type: builtin
+        selected: false
+        title: 找指定智能体
+        tool_configurations: {}
+        tool_description: 找指定智能体
+        tool_label: 找指定智能体
+        tool_name: lookup-ai-agent
+        tool_parameters:
+          name:
+            type: mixed
+            value: '{{#1757563332609.AIAgentName#}}'
+          strapi_token:
+            type: mixed
+            value: '{{#1756825216122.strapiToken#}}'
+          strapi_url:
+            type: mixed
+            value: '{{#1756825216122.strapiUrl#}}'
+        type: tool
+      height: 53
+      id: '1757561466929'
+      position:
+        x: 675.0860198146787
+        y: -232.99581882745474
+      positionAbsolute:
+        x: 675.0860198146787
+        y: -232.99581882745474
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        desc: ''
+        is_team_authorization: true
+        output_schema:
+          properties:
+            AIAgentDocumentID:
+              type: string
+            AIAgentName:
+              type: string
+            Content:
+              type: string
+            DocumentID:
+              type: string
+            ProcessStatus:
+              type: string
+            Title:
+              type: string
+          type: object
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: strapi url
+            ja_JP: strapi url
+            pt_BR: strapi url
+            zh_Hans: strapi url
+          label:
+            en_US: strapi url
+            ja_JP: strapi url
+            pt_BR: strapi url
+            zh_Hans: strapi url
+          llm_description: strapi url
+          max: null
+          min: null
+          name: strapi_url
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: strapi token
+            ja_JP: strapi token
+            pt_BR: strapi token
+            zh_Hans: strapi token
+          label:
+            en_US: strapi token
+            ja_JP: strapi token
+            pt_BR: strapi token
+            zh_Hans: strapi token
+          llm_description: strapi token
+          max: null
+          min: null
+          name: strapi_token
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: DocumentID
+            ja_JP: DocumentID
+            pt_BR: DocumentID
+            zh_Hans: 文章的documentId
+          label:
+            en_US: DocumentID
+            ja_JP: DocumentID
+            pt_BR: DocumentID
+            zh_Hans: 文章的documentId
+          llm_description: 文章的documentId
+          max: null
+          min: null
+          name: documentId
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        params:
+          documentId: ''
+          strapi_token: ''
+          strapi_url: ''
+        provider_id: mckay/hshine-tech/hshine-tech
+        provider_name: mckay/hshine-tech/hshine-tech
+        provider_type: builtin
+        selected: false
+        title: 找指定文章
+        tool_configurations: {}
+        tool_description: 找指定文章
+        tool_label: 找指定文章
+        tool_name: lookup-article
+        tool_parameters:
+          documentId:
+            type: mixed
+            value: '{{#1756825216122.articleDocumentId#}}'
+          strapi_token:
+            type: mixed
+            value: '{{#1756825216122.strapiToken#}}'
+          strapi_url:
+            type: mixed
+            value: '{{#1756825216122.strapiUrl#}}'
+        type: tool
+      height: 53
+      id: '1757563332609'
+      position:
+        x: 179.5078189667214
+        y: -232.99581882745474
+      positionAbsolute:
+        x: 179.5078189667214
+        y: -232.99581882745474
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        desc: ''
+        is_team_authorization: true
+        output_schema: null
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: strapi url
+            ja_JP: strapi url
+            pt_BR: strapi url
+            zh_Hans: strapi url
+          label:
+            en_US: strapi url
+            ja_JP: strapi url
+            pt_BR: strapi url
+            zh_Hans: strapi url
+          llm_description: strapi url
+          max: null
+          min: null
+          name: strapi_url
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: strapi token
+            ja_JP: strapi token
+            pt_BR: strapi token
+            zh_Hans: strapi token
+          label:
+            en_US: strapi token
+            ja_JP: strapi token
+            pt_BR: strapi token
+            zh_Hans: strapi token
+          llm_description: strapi token
+          max: null
+          min: null
+          name: strapi_token
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Article DocumentID
+            ja_JP: Article DocumentID
+            pt_BR: Article DocumentID
+            zh_Hans: Article DocumentID
+          label:
+            en_US: Article DocumentID
+            ja_JP: Article DocumentID
+            pt_BR: Article DocumentID
+            zh_Hans: Article DocumentID
+          llm_description: Article DocumentID
+          max: null
+          min: null
+          name: DocumentID
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Extracted Image JSON string
+            ja_JP: Extracted Image JSON string
+            pt_BR: Extracted Image JSON string
+            zh_Hans: 大模型抽取完的图片提示词JSON string
+          label:
+            en_US: Extracted Image JSON string
+            ja_JP: Extracted Image JSON string
+            pt_BR: Extracted Image JSON string
+            zh_Hans: 大模型抽取完的图片提示词JSON string
+          llm_description: 大模型抽取完的图片提示词JSON string
+          max: null
+          min: null
+          name: ImagePromptJSONStr
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        params:
+          DocumentID: ''
+          ImagePromptJSONStr: ''
+          strapi_token: ''
+          strapi_url: ''
+        provider_id: mckay/hshine-tech/hshine-tech
+        provider_name: mckay/hshine-tech/hshine-tech
+        provider_type: builtin
+        selected: false
+        title: 保存文章图片
+        tool_configurations: {}
+        tool_description: 保存文章图片
+        tool_label: 保存文章图片
+        tool_name: save-article-images
+        tool_parameters:
+          DocumentID:
+            type: mixed
+            value: '{{#1756825216122.articleDocumentId#}}'
+          ImagePromptJSONStr:
+            type: mixed
+            value: '{{#1757561774250.output#}}'
+          strapi_token:
+            type: mixed
+            value: '{{#1756825216122.strapiToken#}}'
+          strapi_url:
+            type: mixed
+            value: '{{#1756825216122.strapiUrl#}}'
+        type: tool
+      height: 53
+      id: '1757563443548'
+      position:
+        x: 599.2034636432644
+        y: 107.29794712649918
+      positionAbsolute:
+        x: 599.2034636432644
+        y: 107.29794712649918
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        desc: ''
+        outputs:
+        - value_selector:
+          - '1757563443548'
+          - json
+          variable: json
+        selected: false
+        title: 结束
+        type: end
+      height: 89
+      id: '1757563475640'
+      position:
+        x: 903.2034636432644
+        y: 107.29794712649918
+      positionAbsolute:
+        x: 903.2034636432644
+        y: 107.29794712649918
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    viewport:
+      x: -48.310383451444864
+      y: 415.6762609424005
+      zoom: 0.8815912309148615

@@ -1,0 +1,325 @@
+app:
+  description: ''
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  mode: workflow
+  name: 微信公众号文章生成器-生成n篇
+  use_icon_as_answer_icon: false
+dependencies: []
+kind: app
+version: 0.3.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        image_file_size_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: loop
+      id: 1756872256157-source-1756997551292-target
+      source: '1756872256157'
+      sourceHandle: source
+      target: '1756997551292'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: loop
+        targetType: end
+      id: 1756997551292-source-1756997580642-target
+      source: '1756997551292'
+      sourceHandle: source
+      target: '1756997580642'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1756997551292'
+        sourceType: loop-start
+        targetType: tool
+      id: 1756997551292start-source-1756997564019-target
+      source: 1756997551292start
+      sourceHandle: source
+      target: '1756997564019'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1756997551292'
+        sourceType: tool
+        targetType: assigner
+      id: 1756997564019-source-1756999961036-target
+      source: '1756997564019'
+      sourceHandle: source
+      target: '1756999961036'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    nodes:
+    - data:
+        desc: ''
+        selected: false
+        title: 开始
+        type: start
+        variables:
+        - label: 生成几篇
+          max_length: 48
+          options: []
+          required: true
+          type: number
+          variable: loopCount
+        - label: 智能体
+          max_length: 250
+          options: []
+          required: true
+          type: text-input
+          variable: agent
+        - label: 额外提示信息
+          max_length: 256
+          options: []
+          required: false
+          type: text-input
+          variable: extraTip
+        - label: strapiUrl
+          max_length: 250
+          options: []
+          required: true
+          type: text-input
+          variable: strapiUrl
+        - label: strapiToken
+          max_length: 300
+          options: []
+          required: true
+          type: paragraph
+          variable: strapiToken
+      height: 193
+      id: '1756872256157'
+      position:
+        x: 80
+        y: 282
+      positionAbsolute:
+        x: 80
+        y: 282
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        break_conditions:
+        - comparison_operator: ≥
+          id: b68a4b11-3bad-4af4-ae14-42d70194fc84
+          numberVarType: variable
+          value: '{{#1756872256157.loopCount#}}'
+          varType: number
+          variable_selector:
+          - '1756997551292'
+          - targetLoopCount
+        desc: ''
+        error_handle_mode: terminated
+        height: 400
+        logical_operator: and
+        loop_count: 10
+        loop_variables:
+        - id: 5a5ce857-372d-41d0-8e3f-f3c3482ab5c7
+          label: targetLoopCount
+          value: '0'
+          value_type: constant
+          var_type: number
+        selected: false
+        start_node_id: 1756997551292start
+        title: 循环
+        type: loop
+        width: 383
+      height: 400
+      id: '1756997551292'
+      position:
+        x: 384
+        y: 282
+      positionAbsolute:
+        x: 384
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 383
+      zIndex: 1
+    - data:
+        desc: ''
+        isInLoop: true
+        selected: false
+        title: ''
+        type: loop-start
+      draggable: false
+      height: 48
+      id: 1756997551292start
+      parentId: '1756997551292'
+      position:
+        x: 24
+        y: 68
+      positionAbsolute:
+        x: 408
+        y: 350
+      selectable: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-loop-start
+      width: 44
+      zIndex: 1002
+    - data:
+        desc: ''
+        isInIteration: false
+        isInLoop: true
+        is_team_authorization: true
+        loop_id: '1756997551292'
+        output_schema: null
+        paramSchemas: []
+        params: {}
+        provider_id: daea9ba7-67ad-4acb-b33c-f017cda2bdba
+        provider_name: 微信公众号文章生成器
+        provider_type: workflow
+        selected: false
+        title: 微信公众号文章生成器
+        tool_configurations:
+          agentName: ''
+        tool_description: 随机生成一篇微信公众号文章，并且保存到strapi cms中
+        tool_label: 微信公众号文章生成器
+        tool_name: generateArticle
+        tool_parameters:
+          agentName:
+            type: mixed
+            value: '{{#1756872256157.agent#}}'
+          extraTip:
+            type: mixed
+            value: '{{#1756872256157.extraTip#}}'
+          strapiToken:
+            type: mixed
+            value: '{{#1756872256157.strapiToken#}}'
+          strapiUrl:
+            type: mixed
+            value: '{{#1756872256157.strapiUrl#}}'
+        type: tool
+      height: 89
+      id: '1756997564019'
+      parentId: '1756997551292'
+      position:
+        x: 91.43687634156277
+        y: 150.70230351313177
+      positionAbsolute:
+        x: 475.43687634156277
+        y: 432.70230351313177
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+      zIndex: 1002
+    - data:
+        desc: ''
+        outputs:
+        - value_selector: []
+          variable: ''
+        selected: false
+        title: 结束
+        type: end
+      height: 53
+      id: '1756997580642'
+      position:
+        x: 837.2233033797766
+        y: 291.57605619625735
+      positionAbsolute:
+        x: 837.2233033797766
+        y: 291.57605619625735
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        desc: ''
+        isInIteration: false
+        isInLoop: true
+        items:
+        - input_type: constant
+          operation: +=
+          value: 1
+          variable_selector:
+          - '1756997551292'
+          - targetLoopCount
+          write_mode: over-write
+        loop_id: '1756997551292'
+        selected: false
+        title: 变量赋值
+        type: assigner
+        version: '2'
+      height: 87
+      id: '1756999961036'
+      parentId: '1756997551292'
+      position:
+        x: 94.91907859474736
+        y: 270.44993293788525
+      positionAbsolute:
+        x: 478.91907859474736
+        y: 552.4499329378853
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+      zIndex: 1002
+    viewport:
+      x: 0.8696533359629939
+      y: -84.88405881371045
+      zoom: 0.954841603910416
